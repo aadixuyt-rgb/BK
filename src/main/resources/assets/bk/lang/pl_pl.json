@@ -1,5 +1,6 @@
 {
   "category.bk.client": "BK Client",
   "key.bk.open_gui": "Otwórz menu BK",
-  "key.bk.air_freeze": "Przełącz Air Freeze"
+  "key.bk.air_freeze": "Przełącz Air Freeze",
+  "key.bk.toggle_tracers": "Włącz/wyłącz tracery graczy"
 }
