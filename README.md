@@ -4,19 +4,17 @@ Samodzielny mod klienta Minecraft **1.21.4 / Fabric / Java 21**.
 
 ## Moduły
 
-W modzie pozostają wyłącznie trzy moduły:
+W modzie pozostają moduły NoPush i Tracers.
 
 - **NoPush** — niezależne wyłączanie wypychania przez graczy, płyny i bloki.
-- **Nametags** — nazwa gracza i HP nad postacią, z opcjonalnym tłem, skalą i ikonami zbroi.
-- **Tracers** — linie do graczy, zwierząt i wrogich mobów, z filtrami znajomych, niewidzialnych i graczy bez zbroi.
-
-Pozostałe moduły, ich bindy, ustawienia i nieużywane mixiny zostały usunięte.
+- **Tracers** — linie do pozostałych graczy.
 
 ## Sterowanie
 
 - **Prawy Shift** — otwiera ClickGUI.
-- Każdy z trzech modułów ma osobny bind, który można zmienić w GUI.
-- W GUI dostępne są ustawienia NoPush i Tracers.
+- **O** — włącza lub wyłącza tracery graczy.
+- Bind Air Freeze można zmienić w GUI.
+- Tracery można również włączać i wyłączać w GUI.
 - Konfiguracja jest zapisywana w `.minecraft/config/bkclient.json`.
 
 ## Build
