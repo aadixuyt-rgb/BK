@@ -1,5 +1,6 @@
 {
   "category.bk.client": "BK Client",
   "key.bk.open_gui": "Open BK ClickGUI",
-  "key.bk.air_freeze": "Toggle Air Freeze"
+  "key.bk.air_freeze": "Toggle Air Freeze",
+  "key.bk.toggle_tracers": "Toggle player tracers"
 }
