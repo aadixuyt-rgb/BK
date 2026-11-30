@@ -8,7 +8,8 @@
     "PlayerEntityMixin",
     "ClientPlayerEntityMixin",
     "FireballCooldownMixin",
-    "ItemUsePriorityMixin"
+    "ItemUsePriorityMixin",
+    "EntityInteractionPriorityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
