@@ -8,15 +8,20 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pl.bk.UseCooldownState;
 
-/** Resets the held-use interval immediately when right-click is released. */
+/**
+ * Uses actual mouse/key state transitions, so clicks shorter than one game
+ * tick still reset the held-use interval correctly.
+ */
 @Mixin(KeyBinding.class)
 public abstract class UseKeyReleaseMixin {
     @Inject(method = "setPressed", at = @At("HEAD"))
-    private void bk$resetOnUseKeyRelease(boolean pressed, CallbackInfo ci) {
-        if (pressed) return;
-
+    private void bk$resetOnUseKeyStateChange(boolean pressed, CallbackInfo ci) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if ((Object) this == client.options.useKey) {
+        KeyBinding binding = (KeyBinding) (Object) this;
+
+        if (client.options != null
+                && binding == client.options.useKey
+                && binding.isPressed() != pressed) {
             UseCooldownState.reset();
         }
     }
