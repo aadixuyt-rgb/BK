@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
+import pl.bk.mixin.FireballCooldownMixin;
 
 public final class BKMod implements ClientModInitializer {
     @Override public void onInitializeClient() {
@@ -17,6 +18,7 @@ public final class BKMod implements ClientModInitializer {
     }
 
     private static void tick(MinecraftClient client) {
+        FireballCooldownMixin.bk$observeClientTick(client);
         if (BKModuleKeys.openGui.wasPressed() && client.currentScreen == null) {
             client.setScreen(new BKClickGui());
         }
