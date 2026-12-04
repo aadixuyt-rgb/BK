@@ -6,8 +6,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import pl.bk.UseCooldownState;
 
-/** Resets the hold interval on the exact release event, including quick clicks. */
+/** Resets the held-use interval immediately when right-click is released. */
 @Mixin(KeyBinding.class)
 public abstract class UseKeyReleaseMixin {
     @Inject(method = "setPressed", at = @At("HEAD"))
@@ -16,7 +17,7 @@ public abstract class UseKeyReleaseMixin {
 
         MinecraftClient client = MinecraftClient.getInstance();
         if ((Object) this == client.options.useKey) {
-            FireballCooldownMixin.bk$resetHoldInterval();
+            UseCooldownState.reset();
         }
     }
 }
