@@ -23,8 +23,12 @@ public abstract class FireballCooldownMixin {
 
     public static void bk$observeClientTick(MinecraftClient client) {
         if (client == null || !client.options.useKey.isPressed()) {
-            bk$lastAllowedUseNanos = 0L;
+            bk$resetHoldInterval();
         }
+    }
+
+    public static void bk$resetHoldInterval() {
+        bk$lastAllowedUseNanos = 0L;
     }
 
     @Inject(method = "interactItem", at = @At("HEAD"), cancellable = true)
